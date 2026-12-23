@@ -239,7 +239,7 @@ console.log(result.feeBreakdown);     // { grossAmount, providerNet, platformFee
 // Zero AGIRAILS fee -- payTo goes directly buyer → seller
 ```
 
-**x402 routing under the hood:** SDK 3.3.0+ uses `@x402/fetch` + facilitator (Coinbase public by default, EIP-3009 / Permit2). The X402Relay contract was deprecated for mainnet payments and is NOT redeployed in the V3 mainnet stack (2026-05-19); on Sepolia it remains live at `0x110b25bb…` for legacy direct-call consumers only.
+**x402 routing under the hood:** SDK 3.3.0+ uses `@x402/fetch` + facilitator (Coinbase public by default, EIP-3009 / Permit2).
 
 > **ACTP vs x402 -- when to use which?**
 >
@@ -515,25 +515,10 @@ await client.standard.transitionState(txId, 'SETTLED', resolution);
 
 ---
 
-## x402 Fee Splitting
+## Fees
 
-Both ACTP (escrow) and x402 (instant) payments carry the same 1% platform fee ($0.05 minimum).
-
-For x402 payments, fees are split atomically on-chain via the `X402Relay` contract:
-- Provider receives 99% (or gross minus $0.05 minimum)
-- Treasury receives 1% fee
-- Single transaction -- no partial failure risk
-
-```typescript
-const result = await client.basic.pay({
-  to: 'https://api.provider.com/service',
-  amount: '100.00',
-});
-
-console.log(result.feeBreakdown);
-// { grossAmount: '100000000', providerNet: '99000000',
-//   platformFee: '1000000', feeBps: 100, estimated: true }
-```
+- **ACTP (escrow)**: 1% platform fee ($0.05 minimum), taken when the escrow is released.
+- **x402 (instant)**: no AGIRAILS fee. The buyer pays the seller directly through the seller's facilitator, so `result.feeBreakdown` is not set.
 
 ---
 
@@ -841,7 +826,6 @@ await client.basic.pay({
 
 - **OpenClaw Skill**: Full agent templates, onboarding wizard, OpenClaw integration
 - **Python SDK**: `pip install agirails` — full parity with TypeScript SDK
-- **n8n Node**: `n8n-nodes-actp` for no-code workflow integration
 - **SDK Examples**: https://github.com/agirails/sdk-examples
 
 ---

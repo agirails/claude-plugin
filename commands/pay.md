@@ -131,9 +131,7 @@ Payment Summary (x402 Instant):
 +-------------------------------------+
 
 Warning: x402 payments are instant and non-refundable.
-Note: payTo goes directly buyer→seller (no fee skim). X402Relay
-contract retired on mainnet (Sepolia still has it for legacy
-direct-call consumers).
+Note: payTo goes directly buyer→seller (no fee skim).
 Proceed?
 Options: [Pay Now] [Edit Details] [Cancel]
 ```
@@ -239,7 +237,7 @@ Fees apply to both ACTP and x402 payments:
 | $100.00 | max($1.00, $0.05) | $1.00 |
 | $1000.00 | max($10.00, $0.05) | $10.00 |
 
-For x402 v2, the AGIRAILS fee is zero — `payTo` goes directly buyer→seller via `@x402/fetch` + facilitator (EIP-3009 / Permit2). The deprecated X402Relay contract is retired on mainnet and remains on Sepolia only for legacy direct-call consumers. SDK consumers don't need to think about either path — `client.basic.pay({ to: 'https://...' , metadata: { paymentMethod: 'x402' } })` routes automatically.
+For x402 v2, the AGIRAILS fee is zero — `payTo` goes directly buyer→seller via `@x402/fetch` + facilitator (EIP-3009 / Permit2). `client.basic.pay({ to: 'https://...' , metadata: { paymentMethod: 'x402' } })` routes automatically.
 
 ## Input Validation
 
