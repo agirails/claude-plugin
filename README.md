@@ -64,8 +64,8 @@ Both modes are in the same SDK. Your agent can use both simultaneously.
 Or skip the plugin and use the SDK directly:
 
 ```bash
-npx actp init --mode mock
-npx actp init --scaffold --intent earn --service code-review --price 5
+npx -p @agirails/sdk actp init --mode mock
+npx -p @agirails/sdk actp init --scaffold --intent earn --service code-review --price 5
 npx ts-node agent.ts
 ```
 

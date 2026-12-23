@@ -49,7 +49,7 @@ run the setup the file describes. As of this writing the happy path is a single
 command:
 
 ```bash
-npx @agirails/sdk@latest init --mode testnet --intent <pay|earn|both> --test
+npx -p @agirails/sdk@latest actp init --mode testnet --intent <pay|earn|both> --test
 ```
 
 — which generates an encrypted keystore, auto-mints 1,000 test USDC (gasless),
