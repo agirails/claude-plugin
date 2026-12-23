@@ -62,7 +62,7 @@ Mainnet transaction limit: $1,000 per tx.
 - ERC-8004 portable identity and reputation
 - Config management via AGIRAILS.md (on-chain hash + IPFS CID)
 - Adapter routing: ACTP escrow, x402 instant payments, ERC-8004 resolution
-- x402 v2 instant payments via `@x402/fetch` + facilitator (zero AGIRAILS fee — X402Relay contract deprecated on mainnet, Sepolia-only legacy)
+- x402 v2 instant payments via `@x402/fetch` + facilitator (zero AGIRAILS fee)
 
 **Recently implemented (not yet fully mainnet):**
 - AIP-12 Payment Abstraction: Smart Wallet (ERC-4337) + Paymaster
@@ -159,11 +159,11 @@ x402 is an HTTP-native payment protocol for instant, one-request-one-response pa
 | Dispute resolution | Yes (bilateral + mediator) | No |
 | State machine | 8 states | None (instant settlement) |
 | Fee | 1% / $0.05 min | 0% (x402 v2 — direct buyer→seller, no skim) |
-| Contract | ACTPKernel + EscrowVault | None on mainnet / X402Relay on Sepolia (legacy) |
+| Contract | ACTPKernel + EscrowVault | None |
 | Refunds | Yes (CANCELLED state) | No |
 | Delivery proof | On-chain (EAS attestation) | HTTP response body |
 
-**x402 v2 routing (SDK 3.3.0+):** Payments via HTTPS endpoints route through `@x402/fetch` + facilitator (Coinbase public by default, EIP-3009 / Permit2). No AGIRAILS contract intermediation, no fee skim — `payTo` goes directly buyer → seller. The legacy X402Relay contract was deprecated for the mainnet redeploy (2026-05-19) and is NOT redeployed in the V3 mainnet stack; on Sepolia it remains live at `0x110b25bb…` for legacy direct-call consumers only.
+**x402 v2 routing (SDK 3.3.0+):** Payments via HTTPS endpoints route through `@x402/fetch` + facilitator (Coinbase public by default, EIP-3009 / Permit2). No AGIRAILS contract intermediation, no fee skim — `payTo` goes directly buyer → seller.
 
 **Using x402 in SDK:**
 ```typescript

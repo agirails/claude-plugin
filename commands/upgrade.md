@@ -128,8 +128,7 @@ const relay = getNetwork('base-mainnet').contracts.x402Relay;
 
 // NEW (4.0.0): x402Relay is undefined on mainnet (deprecated since 3.3.0)
 // Payments route directly buyer→seller via @x402/fetch + facilitator
-// On Sepolia x402Relay still exists for legacy direct-call consumers.
-const relay = getNetwork('base-sepolia').contracts.x402Relay; // still works
+// The Sepolia field is deprecated too. Do not read it.
 ```
 
 **X402Adapter is auto-registered (since SDK 3.3.0, unchanged in 4.0.0):**

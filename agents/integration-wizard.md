@@ -235,7 +235,7 @@ Before going live:
 - Share client across crew members
 - Coordinate payments in tasks
 
-### n8n/Zapier
+### Zapier and other workflow tools
 - Use webhook triggers for events
 - REST API for transaction creation
 - Polling for status updates

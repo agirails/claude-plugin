@@ -97,7 +97,7 @@ await client.pay({
 | Dispute resolution | Yes (bilateral + mediator) | No |
 | State machine | 8 states | None (instant settlement) |
 | Fee | 1% / $0.05 min | 0% (x402 v2 — direct buyer→seller, no skim) |
-| Contract | ACTPKernel + EscrowVault | None (mainnet) / X402Relay (Sepolia legacy) |
+| Contract | ACTPKernel + EscrowVault | None |
 | Refunds | Yes (CANCELLED state) | No |
 | Delivery proof | On-chain (EAS attestation) | HTTP response body |
 
